@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pedido</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Fatec ADS</h1>
+            <nav>
+                <a th:href="@{/fatecads}">Inicio</a>
+                <a th:href="@{/pedidos}">Pedidos</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="page-title">Cadastro de Pedido</h2>
+
+        <div class="form-card">
+            <form th:action="@{/pedidos/salvar}" th:object="${pedido}" method="post">
+                <input type="hidden" th:field="*{idPedido}">
+
+                <div class="form-group">
+                    <label for="dataPedido">Data</label>
+                    <input id="dataPedido" type="date" th:field="*{dataPedido}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alunoId">Aluno</label>
+                    <select id="alunoId" name="alunoId" required>
+                        <option value="">Selecione um aluno</option>
+                        <option th:each="aluno : ${listaAlunos}"
+                                th:value="${aluno.idAluno}"
+                                th:text="${aluno.nomeAluno}"
+                                th:selected="${pedido.aluno != null and pedido.aluno.idAluno == aluno.idAluno}">
+                            Aluno
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="produtoId">Produto</label>
+                    <select id="produtoId" name="produtoId" required>
+                        <option value="">Selecione um produto</option>
+                        <option th:each="produto : ${listaProdutos}"
+                                th:value="${produto.idProduto}"
+                                th:text="${produto.nomeProduto}"
+                                th:selected="${pedido.produto != null and pedido.produto.idProduto == produto.idProduto}">
+                            Produto
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidadePedido">Quantidade</label>
+                    <input id="quantidadePedido" type="number" min="1" th:field="*{quantidadePedido}" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <a th:href="@{/pedidos}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
