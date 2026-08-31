@@ -19,6 +19,17 @@ public class ProdutoService {
     public Produto salvar(Produto produto) { return produtoRepository.save(produto); }
     public void deletar(Integer id) { produtoRepository.deleteById(id); }
 
+    public Produto atualizarQuantidade(Integer id, Integer quantidadeEstoque) {
+        if (quantidadeEstoque == null || quantidadeEstoque < 0) {
+            throw new IllegalArgumentException("Quantidade em estoque deve ser maior ou igual a zero");
+        }
+
+        Produto produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));
+        produto.setQuantidadeEstoque(quantidadeEstoque);
+        return produtoRepository.save(produto);
+    }
+
     public Produto atualizar(Integer id, Produto dados) {
         Produto produto = produtoRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado"));

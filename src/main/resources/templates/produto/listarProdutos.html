@@ -55,7 +55,15 @@
                             <td th:text="${produto.nomeProduto}"></td>
                             <td th:text="${produto.descricaoProduto}"></td>
                             <td th:text="${#numbers.formatCurrency(produto.precoProduto)}"></td>
-                            <td th:text="${produto.quantidadeEstoque}"></td>
+                            <td>
+                                <form class="estoque-form"
+                                    th:action="@{/produto/atualizar-quantidade/{id}(id=${produto.idProduto})}"
+                                    method="post">
+                                    <input class="estoque-input" type="number" name="quantidadeEstoque" min="0"
+                                        th:value="${produto.quantidadeEstoque}" required>
+                                    <button class="btn btn-small btn-success" type="submit">Salvar</button>
+                                </form>
+                            </td>
                             <td>
                                 <div class="acoes"><a class="btn btn-small btn-info"
                                         th:href="@{/produto/editar/{id}(id=${produto.idProduto})}">Editar</a><a

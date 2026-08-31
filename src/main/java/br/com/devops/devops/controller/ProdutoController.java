@@ -76,6 +76,19 @@ public class ProdutoController {
         return "redirect:/produto/listar";
     }
 
+    @PostMapping("/atualizar-quantidade/{id}")
+    public String atualizarQuantidade(@PathVariable Integer id,
+            @RequestParam Integer quantidadeEstoque,
+            RedirectAttributes redirectAttributes) {
+        try {
+            produtoService.atualizarQuantidade(id, quantidadeEstoque);
+            redirectAttributes.addFlashAttribute("mensagem", "Quantidade do produto atualizada com sucesso!");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("erro", e.getMessage());
+        }
+        return "redirect:/produto/listar";
+    }
+
     //Metodo para excluir um produto por ID
     @GetMapping("/deletar/{id}")
     public String deletar(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
