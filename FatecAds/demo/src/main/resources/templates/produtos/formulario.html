@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Fatec ADS</h1>
+            <nav>
+                <a th:href="@{/fatecads}">Inicio</a>
+                <a th:href="@{/produtos}">Produtos</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="page-title">Cadastro de Produto</h2>
+
+        <div class="form-card">
+            <form th:action="@{/produtos/salvar}" th:object="${produto}" method="post">
+                <input type="hidden" th:field="*{idProduto}">
+
+                <div class="form-group">
+                    <label for="nomeProduto">Nome</label>
+                    <input id="nomeProduto" type="text" th:field="*{nomeProduto}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricaoProduto">Descricao</label>
+                    <input id="descricaoProduto" type="text" th:field="*{descricaoProduto}">
+                </div>
+
+                <div class="form-group">
+                    <label for="precoProduto">Preco</label>
+                    <input id="precoProduto" type="number" step="0.01" min="0" th:field="*{precoProduto}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidadeProduto">Quantidade</label>
+                    <input id="quantidadeProduto" type="number" min="0" th:field="*{quantidadeProduto}" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <a th:href="@{/produtos}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

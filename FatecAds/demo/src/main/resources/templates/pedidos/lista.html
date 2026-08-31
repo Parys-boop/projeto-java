@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Pedidos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Fatec ADS</h1>
+            <nav>
+                <a th:href="@{/fatecads}">Inicio</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="page-title">Pedidos</h2>
+
+        <div class="actions-bar">
+            <a th:href="@{/pedidos/novo}" class="btn btn-primary">Novo pedido</a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Data</th>
+                        <th>Aluno</th>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Total</th>
+                        <th>Acoes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pedido : ${listaPedidos}">
+                        <td th:text="${pedido.idPedido}">1</td>
+                        <td th:text="${pedido.dataPedido}">2026-08-17</td>
+                        <td th:text="${pedido.aluno.nomeAluno}">Aluno</td>
+                        <td th:text="${pedido.produto.nomeProduto}">Produto</td>
+                        <td th:text="${pedido.quantidadePedido}">1</td>
+                        <td th:text="${pedido.valorTotal}">0.00</td>
+                        <td>
+                            <div class="td-actions">
+                                <a th:href="@{/pedidos/editar/{id}(id=${pedido.idPedido})}" class="btn btn-edit">Editar</a>
+                                <form th:action="@{/pedidos/excluir/{id}(id=${pedido.idPedido})}"
+                                      method="post"
+                                      onsubmit="return confirm('Deseja excluir este pedido?');">
+                                    <button type="submit" class="btn btn-danger">Excluir</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
