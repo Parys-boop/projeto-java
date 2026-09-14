@@ -32,14 +32,25 @@ public class SecurityConfig {
                                                                 "/login",
                                                                 "/recuperar-senha",
                                                                 "/redefinir-senha",
-                                                                "/home",
-                                                                "/devops/**",
                                                                 "/error",
                                                                 "/css/**",
                                                                 "/js/**",
                                                                 "/images/**",
                                                                 "/uploads/**")
                                                 .permitAll()
+                                                .requestMatchers("/catalogo/**", "/carrinho/**", "/home")
+                                                .hasAnyRole("ADMIN", "USER")
+                                                .requestMatchers(
+                                                                "/devops/**",
+                                                                "/aluno/**",
+                                                                "/curso/**",
+                                                                "/disciplina/**",
+                                                                "/professor/**",
+                                                                "/usuario/**",
+                                                                "/produto/**",
+                                                                "/pedido/**",
+                                                                "/item-pedido/**")
+                                                .hasRole("ADMIN")
                                                 .anyRequest().authenticated())
                                 .formLogin(form -> form
                                                 .loginPage("/login")

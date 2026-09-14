@@ -19,40 +19,23 @@ public class UsuarioPadraoInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Verifica se o usuário padrão já existe
-        if (usuarioRepository.findAll().isEmpty()) {
-            // Usuário Admin
-            Usuario usuarioAdmin = new Usuario();
-            usuarioAdmin.setNomeUsuario("Administrador");
-            usuarioAdmin.setEmailUsuario("admin@devops.com");
-            usuarioAdmin.setLoginUsuario("admin");
-            usuarioAdmin.setSenhaUsuario(passwordEncoder.encode("admin123"));
-            usuarioAdmin.setRoleUsuario("ADMIN");
-            usuarioRepository.save(usuarioAdmin);
+        criarSeNaoExistir("Administrador", "admin@devops.com", "admin", "admin123", "ADMIN");
+        criarSeNaoExistir("Cliente", "cliente@devops.com", "cliente", "cliente123", "USER");
+    }
 
-            // Usuário Professor
-            Usuario usuarioProfessor = new Usuario();
-            usuarioProfessor.setNomeUsuario("João Silva");
-            usuarioProfessor.setEmailUsuario("joao@devops.com");
-            usuarioProfessor.setLoginUsuario("joao");
-            usuarioProfessor.setSenhaUsuario(passwordEncoder.encode("joao123"));
-            usuarioProfessor.setRoleUsuario("PROFESSOR");
-            usuarioRepository.save(usuarioProfessor);
-
-            // Usuário Secretaria
-            Usuario usuarioSecretaria = new Usuario();
-            usuarioSecretaria.setNomeUsuario("Maria Santos");
-            usuarioSecretaria.setEmailUsuario("maria@devops.com");
-            usuarioSecretaria.setLoginUsuario("maria");
-            usuarioSecretaria.setSenhaUsuario(passwordEncoder.encode("maria123"));
-            usuarioSecretaria.setRoleUsuario("SECRETARIA");
-            usuarioRepository.save(usuarioSecretaria);
-
-            System.out.println("✅ Usuários padrão criados com sucesso!");
-            System.out.println("   - admin / admin123 (ADMIN)");
-            System.out.println("   - joao / joao123 (PROFESSOR)");
-            System.out.println("   - maria / maria123 (SECRETARIA)");
+    private void criarSeNaoExistir(String nome, String email, String login, String senha, String perfil) {
+        if (usuarioRepository.findByLoginUsuario(login).isPresent()) {
+            return;
         }
+
+        Usuario usuario = new Usuario();
+        usuario.setNomeUsuario(nome);
+        usuario.setEmailUsuario(email);
+        usuario.setLoginUsuario(login);
+        usuario.setSenhaUsuario(passwordEncoder.encode(senha));
+        usuario.setRoleUsuario(perfil);
+        usuarioRepository.save(usuario);
+        System.out.println("Usuário padrão criado: " + login + " (" + perfil + ")");
     }
 }
 

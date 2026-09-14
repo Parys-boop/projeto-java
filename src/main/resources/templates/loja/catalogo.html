@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Produtos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Sistema DevOps</div>
+            <ul class="nav-links">
+                <li><a href="/catalogo">Produtos</a></li>
+                <li><a href="/carrinho">Carrinho (<span th:text="${carrinho.quantidadeItens}">0</span>)</a></li>
+                <li><form action="/logout" method="post"><button class="nav-logout" type="submit">Sair</button></form></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="page-header">
+        <h1>Produtos</h1>
+        <p>Escolha seus produtos e adicione ao carrinho</p>
+    </div>
+    <main class="container">
+        <div class="alerta" th:if="${mensagem}" th:text="${mensagem}"></div>
+        <div class="alerta alerta-erro" th:if="${erro}" th:text="${erro}"></div>
+        <div class="catalogo-grid">
+            <article class="produto-card" th:each="produto : ${produtos}">
+                <img th:if="${produto.imagemProduto != null}" class="produto-card-imagem"
+                    th:src="@{/uploads/produtos/{imagem}(imagem=${produto.imagemProduto})}"
+                    th:alt="${produto.nomeProduto}">
+                <div class="produto-sem-imagem" th:if="${produto.imagemProduto == null}">Sem imagem</div>
+                <div class="produto-card-conteudo">
+                    <h2 th:text="${produto.nomeProduto}">Produto</h2>
+                    <p th:text="${produto.descricaoProduto}">Descrição</p>
+                    <strong th:text="${#numbers.formatCurrency(produto.precoProduto)}">R$ 0,00</strong>
+                    <span th:if="${produto.quantidadeEstoque > 0}" class="estoque-disponivel"
+                        th:text="|${produto.quantidadeEstoque} em estoque|"></span>
+                    <span th:if="${produto.quantidadeEstoque == 0}" class="estoque-indisponivel">Indisponível</span>
+                    <form th:if="${produto.quantidadeEstoque > 0}" th:action="@{/carrinho/adicionar/{id}(id=${produto.idProduto})}" method="post" class="compra-form">
+                        <input type="number" name="quantidade" min="1" th:max="${produto.quantidadeEstoque}" value="1" required>
+                        <button class="btn btn-primary" type="submit">Adicionar</button>
+                    </form>
+                </div>
+            </article>
+        </div>
+        <p class="text-center" th:if="${#lists.isEmpty(produtos)}">Nenhum produto disponível.</p>
+    </main>
+</body>
+</html>
