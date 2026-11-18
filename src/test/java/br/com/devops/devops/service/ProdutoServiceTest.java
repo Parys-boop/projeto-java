@@ -43,6 +43,25 @@ class ProdutoServiceTest {
     }
 
     @Test
+    void deveAtualizarQuantidadeEstoqueParaZero() {
+        Produto produto = new Produto();
+        produto.setIdProduto(1);
+        produto.setQuantidadeEstoque(5);
+
+        when(produtoRepository.findById(1)).thenReturn(Optional.of(produto));
+        when(produtoRepository.save(produto)).thenAnswer(invocacao -> {
+            Produto produtoParaSalvar = invocacao.getArgument(0);
+            assertEquals(0, produtoParaSalvar.getQuantidadeEstoque());
+            return produtoParaSalvar;
+        });
+
+        Produto atualizado = produtoService.atualizarQuantidade(1, 0);
+
+        assertEquals(0, atualizado.getQuantidadeEstoque());
+        verify(produtoRepository).save(produto);
+    }
+
+    @Test
     void naoDeveAtualizarQuantidadeNegativa() {
         IllegalArgumentException erro = assertThrows(
                 IllegalArgumentException.class,
